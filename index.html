@@ -12,22 +12,22 @@
         const container = document.querySelector(".container");
         for (let row = 0; row < 16; ++row)
         {
+            // Create the row
             const rowdiv = document.createElement("div");
             rowdiv.classList.add("rowdiv");
             container.appendChild(rowdiv);
+
+            // Fill in each row with boxes
             for (let column = 0; column < 16; ++column)
             {
                 const box = document.createElement("div");
                 box.classList.add("box");
+                box.addEventListener("mouseenter", ()=>{box.style.backgroundColor = "black";})
                 rowdiv.appendChild(box);
             }
         }
-        const boxes = document.querySelectorAll(".box");
-        boxes.forEach((item) => { 
-            let width = item.style.width;
-            console.log(width);
-            item.style.height = width;
-        })
+
+
     </script>
 </body>
 </html>
