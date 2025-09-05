@@ -18,3 +18,9 @@
     margin: auto;
     margin-bottom: 10px;
 }
+.clearbtn {
+    font-size: 12px;
+    display: block;
+    margin: auto;
+    margin-bottom: 6px;
+}

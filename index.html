@@ -8,9 +8,13 @@
 </head>
 <body>
     <button class="btn">Customize the grid</button>
+    <button class="clearbtn">Clear</button>
     <div class="container"></div>
     <script>
         const container = document.querySelector(".container");
+        let mouseIsDown = false;
+        document.addEventListener("mousedown",()=>{mouseIsDown = true;});
+        document.addEventListener("mouseup", ()=> {mouseIsDown = false;})
 
         function createGrid(num)
         {
@@ -26,7 +30,13 @@
                 {
                     const box = document.createElement("div");
                     box.classList.add("box");
-                    box.addEventListener("mouseenter", ()=>{box.style.backgroundColor = "black";})
+                    box.addEventListener("mouseenter", ()=>{
+                        if (mouseIsDown)
+                            box.style.backgroundColor = "black";
+                    })
+                    box.addEventListener("mousedown", ()=>{
+                        box.style.backgroundColor = "black";
+                    })
                     rowdiv.appendChild(box);
                 }
             }
@@ -35,7 +45,7 @@
         // Create an initial grid with 16 squares on each side
         createGrid(16);
 
-        // Button effect
+        // Customize button effect
         const btn = document.querySelector(".btn");
         btn.addEventListener("click", function(){
             width = prompt("Enter the number of pixels per side: ");
@@ -47,6 +57,15 @@
                 container.innerHTML = ''; //clear the container
                 createGrid(width);
             }
+        })
+
+        // Clear button effect
+        const clearbtn = document.querySelector(".clearbtn");
+        clearbtn.addEventListener("click", function(){
+            const boxes = document.querySelectorAll(".box");
+            boxes.forEach(item => {
+                item.style.backgroundColor = "rgb(255, 247, 222)";
+            })
         })
 
     </script>
