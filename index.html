@@ -7,26 +7,47 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <button class="btn">Customize the grid</button>
     <div class="container"></div>
     <script>
         const container = document.querySelector(".container");
-        for (let row = 0; row < 16; ++row)
-        {
-            // Create the row
-            const rowdiv = document.createElement("div");
-            rowdiv.classList.add("rowdiv");
-            container.appendChild(rowdiv);
 
-            // Fill in each row with boxes
-            for (let column = 0; column < 16; ++column)
+        function createGrid(num)
+        {
+            for (let row = 0; row < num; ++row)
             {
-                const box = document.createElement("div");
-                box.classList.add("box");
-                box.addEventListener("mouseenter", ()=>{box.style.backgroundColor = "black";})
-                rowdiv.appendChild(box);
+                // Create the row
+                const rowdiv = document.createElement("div");
+                rowdiv.classList.add("rowdiv");
+                container.appendChild(rowdiv);
+
+                // Fill in each row with boxes
+                for (let column = 0; column < num; ++column)
+                {
+                    const box = document.createElement("div");
+                    box.classList.add("box");
+                    box.addEventListener("mouseenter", ()=>{box.style.backgroundColor = "black";})
+                    rowdiv.appendChild(box);
+                }
             }
         }
 
+        // Create an initial grid with 16 squares on each side
+        createGrid(16);
+
+        // Button effect
+        const btn = document.querySelector(".btn");
+        btn.addEventListener("click", function(){
+            width = prompt("Enter the number of pixels per side: ");
+            if (width <= 0)
+                alert("Sorry the number must be positive.");
+            else if (width > 100)
+                alert("Sorry the maximum pixels per side is 100.");
+            else{
+                container.innerHTML = ''; //clear the container
+                createGrid(width);
+            }
+        })
 
     </script>
 </body>
