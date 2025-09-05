@@ -1,0 +1,13 @@
+.container{
+    width: 100%;
+    background-color: rgb(255, 247, 222);
+}
+.rowdiv {
+    width: 100%;
+    display: flex;
+}
+.box {
+    flex: 1;
+    aspect-ratio: 1/1;
+    border: solid 0.5px black;
+}
